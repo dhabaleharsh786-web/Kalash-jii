@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorry My Chote ❤️</title>
+    <style>
+        body { background-color: #fce4ec; font-family: 'Poppins', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; overflow: hidden; }
+        .card { background: white; padding: 25px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; width: 320px; border: 4px solid #ff80ab; }
+        
+        /* Cartoon Animation Area */
+        .animation-box { height: 150px; display: flex; justify-content: center; align-items: center; margin-bottom: 20px; position: relative; }
+        .bear-boy { font-size: 70px; animation: squat 1.2s infinite; position: absolute; left: 40px; }
+        .bear-girl { font-size: 70px; position: absolute; right: 40px; }
+        
+        @keyframes squat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(30px); }
+        }
+
+        h2 { color: #c2185b; font-size: 22px; margin: 10px 0; }
+        p { color: #880e4f; font-size: 16px; font-weight: 500; }
+
+        .btn-group { margin-top: 20px; display: flex; justify-content: space-around; position: relative; height: 50px; }
+        .btn { background: #ff4081; color: white; padding: 10px 20px; border: none; border-radius: 25px; cursor: pointer; font-weight: bold; transition: 0.3s; z-index: 10; }
+        .btn-no { background: #9e9e9e; position: absolute; }
+    </style>
+</head>
+<body>
+
+<div class="card" id="mainCard">
+    <div class="animation-box">
+        <div class="bear-boy">🙇‍♂️</div> <div class="bear-girl">😤👸</div> </div>
+    
+    <h2>Maaf Kar Do Na Chote!</h2>
+    <p>Dekho tera <b>Anu Gadha</b> kaan pakad ke uthak-baithak kar raha hai...</p>
+    <p style="font-size: 13px;">Maafi milegi kya? 🥺</p>
+
+    <div class="btn-group">
+        <button class="btn" onclick="accept()">Haan ❤️</button>
+        <button class="btn btn-no" id="noBtn" onmouseover="moveNo()">Nahi 😡</button>
+    </div>
+</div>
+
+<script>
+    function moveNo() {
+        const btn = document.getElementById('noBtn');
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        btn.style.left = x + 'px';
+        btn.style.top = y + 'px';
+        btn.style.position = 'fixed';
+    }
+
+    function accept() {
+        document.getElementById('mainCard').innerHTML = `
+            <div style="font-size: 80px;">💖🐻❤️🐻💖</div>
+            <h2 style="color: #ff4081;">I Love You Chote!</h2>
+            <p>Pata tha meri Chote ka dil bahut bada hai! Ab jaldi se apne Anu Gadha ko call karo! 📞</p>
+            <div style="font-size: 40px;">🫂✨</div>
+        `;
+        document.body.style.backgroundColor = "#f8bbd0";
+    }
+</script>
+
+</body>
+</html>
